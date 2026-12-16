@@ -1,0 +1,32 @@
+[package]
+name = "fahrenhyper"
+version = "0.1.0"
+description = "Offline bank import, approval and reporting companion for Fahrenheit accounting"
+edition = "2021"
+
+[lib]
+name = "fahrenhyper_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.37", features = ["bundled"] }
+# No TLS features: the HTTP client physically cannot speak HTTPS. Only loopback URLs are accepted.
+ureq = { version = "3", default-features = false }
+csv = "1"
+chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
+regex = "1"
+thiserror = "2"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

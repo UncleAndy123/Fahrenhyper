@@ -1,0 +1,11 @@
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+*.log
+.DS_Store
+# Never commit real bank exports or books
+*.fhr
+/data/
+*.csv
+!tests/fixtures/*.csv
